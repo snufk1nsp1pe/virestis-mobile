@@ -1,4 +1,5 @@
-const Order = require("../models/Order");
+
+import Order from "../models/Order.js";
 
 // POST /api/orders (JWT required)
 async function createOrder(req, res, next) {
@@ -52,4 +53,4 @@ async function getMyOrders(req, res, next) {
   }
 }
 
-module.exports = { createOrder, getMyOrders };
+export { createOrder, getMyOrders };
