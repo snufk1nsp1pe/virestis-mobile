@@ -1,6 +1,7 @@
 {
   "name": "virestis-backend",
   "version": "1.0.0",
+  "type": "module",
   "description": "REST API backend for the Virestis e-commerce app (TD-TP 3: Node.js, Express, MongoDB, JWT, OAuth2, rate limiting)",
   "main": "server.js",
   "scripts": {
