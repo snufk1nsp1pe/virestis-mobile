@@ -1,6 +1,6 @@
 # Virestis Mobile - E-Commerce App (React Native + Expo)
 
-**Student name:** YOUR NAME HERE
+**Student name:** Naceri Rim Serine
 
 ## Application description
 Mobile version of the Virestis e-commerce application from Labs 2-4. It reuses the same
