@@ -1,7 +1,7 @@
 import dns from "node:dns";
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+import mongoose from "mongoose";
 
-const mongoose = require("mongoose");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 // Connects to MongoDB using the connection string from the environment.
 // Works with either a local MongoDB server or a MongoDB Atlas cluster.
@@ -13,7 +13,9 @@ async function connectDB() {
   }
 
   await mongoose.connect(uri);
-  console.log(`MongoDB connected: ${mongoose.connection.host}/${mongoose.connection.name}`);
+  console.log(
+    `MongoDB connected: ${mongoose.connection.host}/${mongoose.connection.name}`
+  );
 }
 
-module.exports = connectDB;
+export default connectDB;
