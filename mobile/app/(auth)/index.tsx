@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   ActivityIndicator,
-  Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -12,6 +11,7 @@ import {
 } from "react-native";
 import { useAuth } from "@/lib/auth";
 import { getErrorMessage } from "@/lib/api";
+import { Ionicons } from "@expo/vector-icons";
 
 const AuthScreen = () => {
   const { login, register } = useAuth();
@@ -55,11 +55,18 @@ const AuthScreen = () => {
         keyboardShouldPersistTaps="handled"
       >
         <View className="items-center mb-6">
-          <Image
-            source={require("../../assets/images/auth-image.png")}
-            className="size-48"
-            resizeMode="contain"
-          />
+          <View className="relative w-44 h-44 items-center justify-center mb-3">
+            <View className="absolute w-40 h-40 rounded-full bg-accent-yellow border-[3px] border-text-primary" />
+            <View className="absolute left-3 top-7 w-9 h-9 rounded-full bg-accent items-center justify-center border-[3px] border-text-primary">
+              <Ionicons name="sparkles" size={18} color="#26324A" />
+            </View>
+            <View className="absolute right-5 bottom-6 w-11 h-11 rounded-full bg-white items-center justify-center border-[3px] border-text-primary">
+              <Ionicons name="heart" size={21} color="#FF6B6B" />
+            </View>
+            <View className="w-28 h-28 rounded-[24px] bg-primary border-[3px] border-text-primary items-center justify-center rotate-[-4deg]">
+              <Ionicons name="bag" size={58} color="#FFFFFF" />
+            </View>
+          </View>
           <Text className="text-text-primary text-3xl font-black mt-2">
             {isRegister ? "Create account" : "Welcome back"}
           </Text>
