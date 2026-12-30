@@ -1,8 +1,12 @@
-const mongoose = require("mongoose");
+import mongoose from 'mongoose';
 
 const orderItemSchema = new mongoose.Schema(
   {
-    productId: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },
+    productId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Product',
+      required: true,
+    },
     name: { type: String, required: true },
     price: { type: Number, required: true, min: 0 },
     quantity: { type: Number, required: true, min: 1 },
@@ -15,12 +19,12 @@ const orderSchema = new mongoose.Schema(
   {
     user: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: 'User',
       required: true,
     },
     items: {
       type: [orderItemSchema],
-      validate: [(v) => v.length > 0, "Order must contain at least one item"],
+      validate: [(v) => v.length > 0, 'Order must contain at least one item'],
     },
     total: {
       type: Number,
@@ -31,4 +35,6 @@ const orderSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-module.exports = mongoose.model("Order", orderSchema);
+const Order = mongoose.model('Order', orderSchema);
+
+export default Order;
