@@ -45,22 +45,24 @@ const ShopScreen = () => {
         contentContainerStyle={{ paddingBottom: 100 }}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={() => { refetch(); }} tintColor="#1DB954" />
+          <RefreshControl refreshing={isRefetching} onRefresh={() => { refetch(); }} tintColor="#FF6B6B" />
         }
       >
         {/* HEADER */}
-        <View className="px-6 pb-4 pt-6">
-          <View className="flex-row items-center justify-between mb-6">
+        <View className="px-5 pb-5 pt-5">
+          <View className="flex-row items-center justify-between mb-5">
             <View>
-              <Text className="text-text-primary text-3xl font-bold tracking-tight">Shop</Text>
-              <Text className="text-text-secondary text-sm mt-1">Browse all products</Text>
+              <Text className="text-text-primary text-[34px] font-black">Hey, shopper!</Text>
+              <Text className="text-text-secondary text-sm mt-1">Find something fun today</Text>
             </View>
-
+            <View className="bg-accent-yellow w-14 h-14 rounded-full border-[3px] border-text-primary items-center justify-center">
+              <Ionicons name="sparkles" size={25} color="#26324A" />
+            </View>
           </View>
 
           {/* SEARCH BAR */}
-          <View className="bg-surface flex-row items-center px-5 py-4 rounded-2xl">
-            <Ionicons color={"#666"} size={22} name="search" />
+          <View className="bg-white flex-row items-center px-5 py-4 rounded-[22px] border-[3px] border-text-primary">
+            <Ionicons color="#26324A" size={22} name="search" />
             <TextInput
               placeholder="Search for products"
               placeholderTextColor={"#666"}
@@ -84,9 +86,9 @@ const ShopScreen = () => {
                 <TouchableOpacity
                   key={name}
                   onPress={() => setSelectedCategory(name)}
-                  className={`mr-3 rounded-full px-5 py-3 items-center justify-center ${isSelected ? "bg-primary" : "bg-surface"}`}
+                  className={`mr-3 rounded-full px-5 py-3 items-center justify-center border-[3px] border-text-primary ${isSelected ? "bg-primary" : "bg-white"}`}
                 >
-                  <Text className={`font-semibold ${isSelected ? "text-background" : "text-text-primary"}`}>
+                  <Text className={`font-black ${isSelected ? "text-white" : "text-text-primary"}`}>
                     {name}
                   </Text>
                 </TouchableOpacity>

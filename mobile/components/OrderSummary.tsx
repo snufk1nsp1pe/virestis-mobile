@@ -8,7 +8,7 @@ interface OrderSummaryProps {
 export default function OrderSummary({ itemCount, total }: OrderSummaryProps) {
   return (
     <View className="px-6 mt-6">
-      <View className="bg-surface rounded-3xl p-5">
+      <View className="bg-white rounded-[26px] p-5 border-[3px] border-text-primary">
         <Text className="text-text-primary text-xl font-bold mb-4">Summary</Text>
 
         <View className="flex-row justify-between items-center mb-3">

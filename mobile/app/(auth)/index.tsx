@@ -60,7 +60,7 @@ const AuthScreen = () => {
             className="size-48"
             resizeMode="contain"
           />
-          <Text className="text-text-primary text-3xl font-bold mt-2">
+          <Text className="text-text-primary text-3xl font-black mt-2">
             {isRegister ? "Create account" : "Welcome back"}
           </Text>
         </View>
@@ -69,7 +69,7 @@ const AuthScreen = () => {
 
         {isRegister && (
           <TextInput
-            className="bg-surface text-text-primary rounded-2xl px-4 py-4 mb-3"
+            className="bg-white text-text-primary rounded-[20px] px-4 py-4 mb-3 border-[3px] border-text-primary"
             placeholder="Full name"
             placeholderTextColor="#666"
             value={name}
@@ -77,7 +77,7 @@ const AuthScreen = () => {
           />
         )}
         <TextInput
-          className="bg-surface text-text-primary rounded-2xl px-4 py-4 mb-3"
+          className="bg-white text-text-primary rounded-[20px] px-4 py-4 mb-3 border-[3px] border-text-primary"
           placeholder="Email"
           placeholderTextColor="#666"
           autoCapitalize="none"
@@ -86,7 +86,7 @@ const AuthScreen = () => {
           onChangeText={setEmail}
         />
         <TextInput
-          className="bg-surface text-text-primary rounded-2xl px-4 py-4 mb-5"
+          className="bg-white text-text-primary rounded-[20px] px-4 py-4 mb-5 border-[3px] border-text-primary"
           placeholder={isRegister ? "Password (min 6 characters)" : "Password"}
           placeholderTextColor="#666"
           secureTextEntry
@@ -95,15 +95,15 @@ const AuthScreen = () => {
         />
 
         <TouchableOpacity
-          className="bg-primary rounded-2xl py-4 items-center"
+          className="bg-primary rounded-[20px] py-4 items-center border-[3px] border-text-primary"
           activeOpacity={0.9}
           onPress={handleSubmit}
           disabled={loading}
         >
           {loading ? (
-            <ActivityIndicator color="#121212" />
+            <ActivityIndicator color="#FFFFFF" />
           ) : (
-            <Text className="text-background font-bold text-lg">
+            <Text className="text-white font-black text-lg">
               {isRegister ? "Register" : "Log in"}
             </Text>
           )}

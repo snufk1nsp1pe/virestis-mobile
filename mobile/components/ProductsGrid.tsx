@@ -31,7 +31,7 @@ const ProductsGrid = ({ products, isLoading, isError }: ProductsGridProps) => {
 
   const renderProduct = ({ item: product }: { item: Product }) => (
     <TouchableOpacity
-      className="bg-surface rounded-3xl overflow-hidden mb-3"
+      className="bg-white rounded-[26px] overflow-hidden mb-4 border-[3px] border-text-primary"
       style={{ width: "48%" }}
       activeOpacity={0.8}
       onPress={() => router.push(`/product/${product._id}`)}
@@ -44,21 +44,21 @@ const ProductsGrid = ({ products, isLoading, isError }: ProductsGridProps) => {
         />
 
         <TouchableOpacity
-          className="absolute top-3 right-3 bg-black/30 p-2 rounded-full"
+          className="absolute top-3 right-3 bg-white p-2 rounded-full border-[2px] border-text-primary"
           activeOpacity={0.7}
           onPress={() => toggleWishlist(product._id)}
         >
           <Ionicons
             name={isInWishlist(product._id) ? "heart" : "heart-outline"}
             size={18}
-            color={isInWishlist(product._id) ? "#FF6B6B" : "#FFFFFF"}
+            color={isInWishlist(product._id) ? "#FF6B6B" : "#26324A"}
           />
         </TouchableOpacity>
       </View>
 
       <View className="p-3">
-        <Text className="text-text-secondary text-xs mb-1">{product.category}</Text>
-        <Text className="text-text-primary font-bold text-sm mb-2" numberOfLines={2}>
+        <Text className="text-text-secondary text-xs mb-1 font-bold">{product.category}</Text>
+        <Text className="text-text-primary font-black text-sm mb-2" numberOfLines={2}>
           {product.name}
         </Text>
 
@@ -66,11 +66,11 @@ const ProductsGrid = ({ products, isLoading, isError }: ProductsGridProps) => {
           <Text className="text-primary font-bold text-lg">${product.price.toFixed(2)}</Text>
 
           <TouchableOpacity
-            className="bg-primary rounded-full w-8 h-8 items-center justify-center"
+            className="bg-accent-yellow rounded-full w-9 h-9 items-center justify-center border-[2px] border-text-primary"
             activeOpacity={0.7}
             onPress={() => handleAddToCart(product)}
           >
-            <Ionicons name="add" size={18} color="#121212" />
+            <Ionicons name="add" size={18} color="#26324A" />
           </TouchableOpacity>
         </View>
       </View>

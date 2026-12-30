@@ -55,7 +55,7 @@ const CartScreen = () => {
 
   return (
     <SafeScreen>
-      <Text className="px-6 pb-5 text-text-primary text-3xl font-bold tracking-tight">Cart</Text>
+      <Text className="px-6 pb-5 text-text-primary text-[34px] font-black">My cart</Text>
 
       <ScrollView
         className="flex-1"
@@ -64,7 +64,7 @@ const CartScreen = () => {
       >
         <View className="px-6 gap-2">
           {items.map((item) => (
-            <View key={item.product._id} className="bg-surface rounded-3xl overflow-hidden">
+            <View key={item.product._id} className="bg-white rounded-[26px] overflow-hidden mb-3 border-[3px] border-text-primary">
               <View className="p-4 flex-row">
                 <View className="relative">
                   <Image
@@ -73,8 +73,8 @@ const CartScreen = () => {
                     contentFit="cover"
                     style={{ width: 112, height: 112, borderRadius: 16 }}
                   />
-                  <View className="absolute top-2 right-2 bg-primary rounded-full px-2 py-0.5">
-                    <Text className="text-background text-xs font-bold">×{item.quantity}</Text>
+                  <View className="absolute top-2 right-2 bg-accent-yellow rounded-full px-2 py-0.5 border-[2px] border-text-primary">
+                    <Text className="text-text-primary text-xs font-black">×{item.quantity}</Text>
                   </View>
                 </View>
 
@@ -95,11 +95,11 @@ const CartScreen = () => {
 
                   <View className="flex-row items-center mt-3">
                     <TouchableOpacity
-                      className="bg-background-lighter rounded-full w-9 h-9 items-center justify-center"
+                      className="bg-background-lighter rounded-full w-9 h-9 items-center justify-center border-2 border-text-primary"
                       activeOpacity={0.7}
                       onPress={() => updateQuantity(item.product._id, item.quantity - 1)}
                     >
-                      <Ionicons name="remove" size={18} color="#FFFFFF" />
+                      <Ionicons name="remove" size={18} color="#26324A" />
                     </TouchableOpacity>
 
                     <View className="mx-4 min-w-[32px] items-center">
@@ -107,11 +107,11 @@ const CartScreen = () => {
                     </View>
 
                     <TouchableOpacity
-                      className="bg-primary rounded-full w-9 h-9 items-center justify-center"
+                      className="bg-accent-yellow rounded-full w-9 h-9 items-center justify-center border-2 border-text-primary"
                       activeOpacity={0.7}
                       onPress={() => updateQuantity(item.product._id, item.quantity + 1)}
                     >
-                      <Ionicons name="add" size={18} color="#121212" />
+                      <Ionicons name="add" size={18} color="#26324A" />
                     </TouchableOpacity>
 
                     <TouchableOpacity
@@ -131,10 +131,10 @@ const CartScreen = () => {
         <OrderSummary itemCount={cartItemCount} total={cartTotal} />
       </ScrollView>
 
-      <View className="absolute bottom-0 left-0 right-0 bg-background/95 border-t border-surface pt-4 pb-32 px-6">
+      <View className="absolute bottom-0 left-0 right-0 bg-white border-t-[3px] border-text-primary pt-4 pb-32 px-6">
         <View className="flex-row items-center justify-between mb-4">
           <View className="flex-row items-center">
-            <Ionicons name="cart" size={20} color="#1DB954" />
+            <Ionicons name="cart" size={20} color="#FF6B6B" />
             <Text className="text-text-secondary ml-2">
               {cartItemCount} {cartItemCount === 1 ? "item" : "items"}
             </Text>
@@ -143,18 +143,18 @@ const CartScreen = () => {
         </View>
 
         <TouchableOpacity
-          className={`bg-primary rounded-2xl overflow-hidden ${placing ? "opacity-70" : ""}`}
+          className={`bg-primary rounded-[20px] overflow-hidden border-[3px] border-text-primary ${placing ? "opacity-70" : ""}`}
           activeOpacity={0.9}
           onPress={handlePlaceOrder}
           disabled={placing}
         >
           <View className="py-5 flex-row items-center justify-center">
             {placing ? (
-              <ActivityIndicator size="small" color="#121212" />
+              <ActivityIndicator size="small" color="#FFFFFF" />
             ) : (
               <>
-                <Text className="text-background font-bold text-lg mr-2">Place Order</Text>
-                <Ionicons name="arrow-forward" size={20} color="#121212" />
+                <Text className="text-white font-black text-lg mr-2">Place Order</Text>
+                <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
               </>
             )}
           </View>

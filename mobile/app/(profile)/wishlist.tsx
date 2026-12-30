@@ -27,9 +27,9 @@ function WishlistScreen() {
   return (
     <SafeScreen>
       {/* Header */}
-      <View className="px-6 pb-5 border-b border-surface flex-row items-center">
+      <View className="px-6 pb-5 border-b-[3px] border-text-primary flex-row items-center">
         <TouchableOpacity onPress={() => router.back()} className="mr-4">
-          <Ionicons name="arrow-back" size={28} color="#FFFFFF" />
+          <Ionicons name="arrow-back" size={28} color="#26324A" />
         </TouchableOpacity>
         <Text className="text-text-primary text-2xl font-bold">Wishlist</Text>
         <Text className="text-text-secondary text-sm ml-auto">
@@ -39,7 +39,7 @@ function WishlistScreen() {
 
       {isLoading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#1DB954" />
+          <ActivityIndicator size="large" color="#FF6B6B" />
           <Text className="text-text-secondary mt-4">Loading wishlist...</Text>
         </View>
       ) : isError ? (
@@ -76,7 +76,7 @@ function WishlistScreen() {
             {wishlistProducts.map((item) => (
               <TouchableOpacity
                 key={item._id}
-                className="bg-surface rounded-3xl overflow-hidden mb-3"
+                className="bg-white rounded-[26px] overflow-hidden mb-3 border-[3px] border-text-primary"
                 activeOpacity={0.8}
                 onPress={() => router.push(`/product/${item._id}`)}
               >
@@ -119,7 +119,7 @@ function WishlistScreen() {
                       disabled={item.stock <= 0}
                       onPress={() => handleAddToCart(item._id)}
                     >
-                      <Ionicons name="cart" size={18} color={item.stock > 0 ? "#121212" : "#666"} />
+                      <Ionicons name="cart" size={18} color={item.stock > 0 ? "#26324A" : "#99A1AF"} />
                     </TouchableOpacity>
                   </View>
                 </View>

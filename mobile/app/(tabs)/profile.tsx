@@ -26,19 +26,19 @@ const ProfileScreen = () => {
       >
         {/* HEADER */}
         <View className="px-6 pb-8">
-          <View className="bg-surface rounded-3xl p-6">
+          <View className="bg-white rounded-[28px] p-6 border-[3px] border-text-primary">
             <View className="flex-row items-center">
               <View className="relative">
                 <View
-                  className="bg-primary items-center justify-center"
+                  className="bg-accent-yellow items-center justify-center border-[3px] border-text-primary"
                   style={{ width: 80, height: 80, borderRadius: 40 }}
                 >
-                  <Text className="text-background text-3xl font-bold">
+                  <Text className="text-text-primary text-3xl font-black">
                     {(user?.name?.[0] || "?").toUpperCase()}
                   </Text>
                 </View>
                 <View className="absolute -bottom-1 -right-1 bg-primary rounded-full size-7 items-center justify-center border-2 border-surface">
-                  <Ionicons name="checkmark" size={16} color="#121212" />
+                  <Ionicons name="checkmark" size={16} color="#26324A" />
                 </View>
               </View>
 
@@ -59,7 +59,7 @@ const ProfileScreen = () => {
           {MENU_ITEMS.map((item) => (
             <TouchableOpacity
               key={item.id}
-              className="bg-surface rounded-2xl p-6 items-center justify-center"
+              className="bg-white rounded-[24px] p-6 items-center justify-center border-[3px] border-text-primary"
               style={{ width: "48%" }}
               activeOpacity={0.7}
               onPress={() => handleMenuPress(item.action)}
@@ -76,23 +76,23 @@ const ProfileScreen = () => {
         </View>
 
         {/* PRIVACY AND SECURTIY LINK */}
-        <View className="mb-3 mx-6 bg-surface rounded-2xl p-4">
+        <View className="mb-3 mx-6 bg-white rounded-[22px] p-4 border-[3px] border-text-primary">
           <TouchableOpacity
             className="flex-row items-center justify-between py-2"
             activeOpacity={0.7}
             onPress={() => router.push("/privacy-security")}
           >
             <View className="flex-row items-center">
-              <Ionicons name="shield-checkmark-outline" size={22} color="#FFFFFF" />
+              <Ionicons name="shield-checkmark-outline" size={22} color="#26324A" />
               <Text className="text-text-primary font-semibold ml-3">Privacy & Security</Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color="#666" />
+            <Ionicons name="chevron-forward" size={20} color="#26324A" />
           </TouchableOpacity>
         </View>
 
         {/* SIGNOUT BTN */}
         <TouchableOpacity
-          className="mx-6 mb-3 bg-surface rounded-2xl py-5 flex-row items-center justify-center border-2 border-red-500/20"
+          className="mx-6 mb-3 bg-white rounded-[22px] py-5 flex-row items-center justify-center border-[3px] border-text-primary"
           activeOpacity={0.8}
           onPress={() => logout()}
         >

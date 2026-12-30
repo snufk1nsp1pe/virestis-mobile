@@ -2,8 +2,6 @@ import { Redirect, Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "@/lib/auth";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { BlurView } from "expo-blur";
-import { StyleSheet } from "react-native";
 
 const TabsLayout = () => {
   const { isSignedIn, isLoaded } = useAuth();
@@ -15,28 +13,21 @@ const TabsLayout = () => {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: "#1DB954",
-        tabBarInactiveTintColor: "#B3B3B3",
+        tabBarActiveTintColor: "#26324A",
+        tabBarInactiveTintColor: "#99A1AF",
         tabBarStyle: {
           position: "absolute",
-          backgroundColor: "transparent",
-          borderTopWidth: 0,
-          height: 32 + insets.bottom,
-          paddingTop: 4,
-          marginHorizontal: 100,
-          marginBottom: insets.bottom,
-          borderRadius: 24,
+          backgroundColor: "#FFFFFF",
+          borderWidth: 3,
+          borderColor: "#26324A",
+          height: 68 + insets.bottom,
+          paddingTop: 8,
+          marginHorizontal: 18,
+          marginBottom: insets.bottom + 10,
+          borderRadius: 26,
           overflow: "hidden",
         },
-        tabBarBackground: () => (
-          <BlurView
-            intensity={80}
-            tint="dark"
-            style={StyleSheet.absoluteFill}
-            // StyleSheet.absoluteFill is equal to this 👇
-            // { position: "absolute", top: 0, right: 0, left: 0, bottom: 0 }
-          />
-        ),
+        tabBarBackground: () => null,
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: 600,

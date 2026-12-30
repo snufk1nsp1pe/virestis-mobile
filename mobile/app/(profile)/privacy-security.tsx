@@ -96,9 +96,9 @@ function PrivacyAndSecurityScreen() {
   return (
     <SafeScreen>
       {/* HEADER */}
-      <View className="px-6 pb-5 border-b border-surface flex-row items-center">
+      <View className="px-6 pb-5 border-b-[3px] border-text-primary flex-row items-center">
         <TouchableOpacity onPress={() => router.back()} className="mr-4">
-          <Ionicons name="arrow-back" size={28} color="#fff" />
+          <Ionicons name="arrow-back" size={28} color="#26324A" />
         </TouchableOpacity>
         <Text className="text-text-primary text-2xl font-bold">Privacy & Security</Text>
       </View>
@@ -114,14 +114,14 @@ function PrivacyAndSecurityScreen() {
           contentContainerStyle={{ padding: 24, paddingBottom: 80 }}
         >
           {/* CHANGE PASSWORD */}
-          <View className="bg-surface rounded-2xl p-4 mb-3">
+          <View className="bg-white rounded-[24px] p-4 mb-3 border-[3px] border-text-primary">
             <TouchableOpacity
               className="flex-row items-center"
               activeOpacity={0.7}
               onPress={() => toggle("password")}
             >
               <View className="bg-primary/20 rounded-full w-12 h-12 items-center justify-center mr-4">
-                <Ionicons name="lock-closed-outline" size={24} color="#1DB954" />
+                <Ionicons name="lock-closed-outline" size={24} color="#26324A" />
               </View>
               <View className="flex-1">
                 <Text className="text-text-primary font-bold text-base mb-1">Change Password</Text>
@@ -130,14 +130,14 @@ function PrivacyAndSecurityScreen() {
               <Ionicons
                 name={open === "password" ? "chevron-up" : "chevron-down"}
                 size={20}
-                color="#666"
+                color="#26324A"
               />
             </TouchableOpacity>
 
             {open === "password" && (
               <View className="mt-4">
                 <TextInput
-                  className="bg-background text-text-primary rounded-2xl px-4 py-4 mb-3"
+                  className="bg-background-light text-text-primary rounded-[18px] px-4 py-4 mb-3 border-2 border-text-primary"
                   placeholder="Current password"
                   placeholderTextColor="#666"
                   secureTextEntry
@@ -145,7 +145,7 @@ function PrivacyAndSecurityScreen() {
                   onChangeText={setCurrentPassword}
                 />
                 <TextInput
-                  className="bg-background text-text-primary rounded-2xl px-4 py-4 mb-3"
+                  className="bg-background-light text-text-primary rounded-[18px] px-4 py-4 mb-3 border-2 border-text-primary"
                   placeholder="New password (min 6 characters)"
                   placeholderTextColor="#666"
                   secureTextEntry
@@ -153,7 +153,7 @@ function PrivacyAndSecurityScreen() {
                   onChangeText={setNewPassword}
                 />
                 <TextInput
-                  className="bg-background text-text-primary rounded-2xl px-4 py-4 mb-4"
+                  className="bg-background-light text-text-primary rounded-[18px] px-4 py-4 mb-4 border-2 border-text-primary"
                   placeholder="Confirm new password"
                   placeholderTextColor="#666"
                   secureTextEntry
@@ -161,15 +161,15 @@ function PrivacyAndSecurityScreen() {
                   onChangeText={setConfirmPassword}
                 />
                 <TouchableOpacity
-                  className="bg-primary rounded-2xl py-4 items-center"
+                  className="bg-primary rounded-[18px] py-4 items-center border-[3px] border-text-primary"
                   activeOpacity={0.9}
                   onPress={handleChangePassword}
                   disabled={loading}
                 >
                   {loading ? (
-                    <ActivityIndicator color="#121212" />
+                    <ActivityIndicator color="#FFFFFF" />
                   ) : (
-                    <Text className="text-background font-bold text-base">Update password</Text>
+                    <Text className="text-white font-black text-base">Update password</Text>
                   )}
                 </TouchableOpacity>
               </View>
@@ -177,7 +177,7 @@ function PrivacyAndSecurityScreen() {
           </View>
 
           {/* DELETE ACCOUNT */}
-          <View className="bg-surface rounded-2xl p-4 border-2 border-red-500/20">
+          <View className="bg-white rounded-[24px] p-4 border-[3px] border-text-primary">
             <TouchableOpacity
               className="flex-row items-center"
               activeOpacity={0.7}
@@ -200,7 +200,7 @@ function PrivacyAndSecurityScreen() {
             {open === "delete" && (
               <View className="mt-4">
                 <TextInput
-                  className="bg-background text-text-primary rounded-2xl px-4 py-4 mb-4"
+                  className="bg-background-light text-text-primary rounded-[18px] px-4 py-4 mb-4 border-2 border-text-primary"
                   placeholder="Enter your password to confirm"
                   placeholderTextColor="#666"
                   secureTextEntry
@@ -208,7 +208,7 @@ function PrivacyAndSecurityScreen() {
                   onChangeText={setDeletePassword}
                 />
                 <TouchableOpacity
-                  className="bg-red-500 rounded-2xl py-4 items-center"
+                  className="bg-red-500 rounded-[18px] py-4 items-center border-[3px] border-text-primary"
                   activeOpacity={0.9}
                   onPress={handleDeleteAccount}
                   disabled={loading}

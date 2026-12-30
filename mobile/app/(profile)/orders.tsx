@@ -13,16 +13,16 @@ function OrdersScreen() {
   return (
     <SafeScreen>
       {/* Header */}
-      <View className="px-6 pb-5 border-b border-surface flex-row items-center">
+      <View className="px-6 pb-5 border-b-[3px] border-text-primary flex-row items-center">
         <TouchableOpacity onPress={() => router.back()} className="mr-4">
-          <Ionicons name="arrow-back" size={28} color="#FFFFFF" />
+          <Ionicons name="arrow-back" size={28} color="#26324A" />
         </TouchableOpacity>
         <Text className="text-text-primary text-2xl font-bold">My Orders</Text>
       </View>
 
       {isLoading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#1DB954" />
+          <ActivityIndicator size="large" color="#FF6B6B" />
           <Text className="text-text-secondary mt-4">Loading orders...</Text>
         </View>
       ) : isError ? (
@@ -48,7 +48,7 @@ function OrdersScreen() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 100 }}
           refreshControl={
-            <RefreshControl refreshing={isRefetching} onRefresh={() => { refetch(); }} tintColor="#1DB954" />
+            <RefreshControl refreshing={isRefetching} onRefresh={() => { refetch(); }} tintColor="#FF6B6B" />
           }
         >
           <View className="px-6 py-4">
@@ -56,7 +56,7 @@ function OrdersScreen() {
               const totalItems = order.items.reduce((sum, item) => sum + item.quantity, 0);
 
               return (
-                <View key={order._id} className="bg-surface rounded-3xl p-5 mb-4">
+                <View key={order._id} className="bg-white rounded-[26px] p-5 mb-4 border-[3px] border-text-primary">
                   <View className="flex-row mb-4">
                     <View className="relative">
                       <Image

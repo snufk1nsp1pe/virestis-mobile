@@ -43,16 +43,16 @@ const ProductDetailScreen = () => {
       {/* HEADER */}
       <View className="absolute top-0 left-0 right-0 z-10 px-6 pt-20 pb-4 flex-row items-center justify-between">
         <TouchableOpacity
-          className="bg-black/50 backdrop-blur-xl w-12 h-12 rounded-full items-center justify-center"
+          className="bg-white w-12 h-12 rounded-full items-center justify-center border-[3px] border-text-primary"
           onPress={() => router.back()}
           activeOpacity={0.7}
         >
-          <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+          <Ionicons name="arrow-back" size={24} color="#26324A" />
         </TouchableOpacity>
 
         <TouchableOpacity
           className={`w-12 h-12 rounded-full items-center justify-center ${
-            isInWishlist(product._id) ? "bg-primary" : "bg-black/50"
+            isInWishlist(product._id) ? "bg-primary" : "bg-white"
           }`}
           onPress={() => toggleWishlist(product._id)}
           activeOpacity={0.7}
@@ -60,7 +60,7 @@ const ProductDetailScreen = () => {
           <Ionicons
             name={isInWishlist(product._id) ? "heart" : "heart-outline"}
             size={24}
-            color={isInWishlist(product._id) ? "#121212" : "#FFFFFF"}
+            color={isInWishlist(product._id) ? "#FFFFFF" : "#26324A"}
           />
         </TouchableOpacity>
       </View>
@@ -77,13 +77,13 @@ const ProductDetailScreen = () => {
         <View className="p-6">
           {/* Category */}
           <View className="flex-row items-center mb-3">
-            <View className="bg-primary/20 px-3 py-1 rounded-full">
-              <Text className="text-primary text-xs font-bold">{product.category}</Text>
+            <View className="bg-accent-yellow px-3 py-1 rounded-full border-2 border-text-primary">
+              <Text className="text-text-primary text-xs font-black">{product.category}</Text>
             </View>
           </View>
 
           {/* Product Name */}
-          <Text className="text-text-primary text-3xl font-bold mb-3">{product.name}</Text>
+          <Text className="text-text-primary text-3xl font-black mb-3">{product.name}</Text>
 
           {/* Stock */}
           <View className="flex-row items-center mb-4">
@@ -113,18 +113,18 @@ const ProductDetailScreen = () => {
 
             <View className="flex-row items-center">
               <TouchableOpacity
-                className="bg-surface rounded-full w-12 h-12 items-center justify-center"
+                className="bg-white rounded-full w-12 h-12 items-center justify-center border-[3px] border-text-primary"
                 onPress={() => setQuantity(Math.max(1, quantity - 1))}
                 activeOpacity={0.7}
                 disabled={!inStock}
               >
-                <Ionicons name="remove" size={24} color={inStock ? "#FFFFFF" : "#666"} />
+                <Ionicons name="remove" size={24} color={inStock ? "#26324A" : "#99A1AF"} />
               </TouchableOpacity>
 
               <Text className="text-text-primary text-xl font-bold mx-6">{quantity}</Text>
 
               <TouchableOpacity
-                className="bg-primary rounded-full w-12 h-12 items-center justify-center"
+                className="bg-accent-yellow rounded-full w-12 h-12 items-center justify-center border-[3px] border-text-primary"
                 onPress={() => setQuantity(Math.min(product.stock, quantity + 1))}
                 activeOpacity={0.7}
                 disabled={!inStock || quantity >= product.stock}
@@ -132,7 +132,7 @@ const ProductDetailScreen = () => {
                 <Ionicons
                   name="add"
                   size={24}
-                  color={!inStock || quantity >= product.stock ? "#666" : "#121212"}
+                  color={!inStock || quantity >= product.stock ? "#99A1AF" : "#26324A"}
                 />
               </TouchableOpacity>
             </View>
@@ -151,7 +151,7 @@ const ProductDetailScreen = () => {
       </ScrollView>
 
       {/* Bottom Action Bar */}
-      <View className="absolute bottom-0 left-0 right-0 bg-background/95 backdrop-blur-xl border-t border-surface px-6 py-4 pb-8">
+      <View className="absolute bottom-0 left-0 right-0 bg-white border-t-[3px] border-text-primary px-6 py-4 pb-8">
         <View className="flex-row items-center gap-3">
           <View className="flex-1">
             <Text className="text-text-secondary text-sm mb-1">Total Price</Text>
@@ -160,18 +160,18 @@ const ProductDetailScreen = () => {
             </Text>
           </View>
           <TouchableOpacity
-            className={`rounded-2xl px-8 py-4 flex-row items-center ${
-              !inStock ? "bg-surface" : "bg-primary"
+            className={`rounded-[20px] px-8 py-4 flex-row items-center border-[3px] border-text-primary ${
+              !inStock ? "bg-background-lighter" : "bg-primary"
             }`}
             activeOpacity={0.8}
             onPress={handleAddToCart}
             disabled={!inStock}
           >
                           <>
-                <Ionicons name="cart" size={24} color={!inStock ? "#666" : "#121212"} />
+                <Ionicons name="cart" size={24} color={!inStock ? "#99A1AF" : "#FFFFFF"} />
                 <Text
                   className={`font-bold text-lg ml-2 ${
-                    !inStock ? "text-text-secondary" : "text-background"
+                    !inStock ? "text-text-secondary" : "text-white"
                   }`}
                 >
                   {!inStock ? "Out of Stock" : "Add to Cart"}
@@ -210,7 +210,7 @@ function LoadingUI() {
   return (
     <SafeScreen>
       <View className="flex-1 items-center justify-center">
-        <ActivityIndicator size="large" color="#1DB954" />
+        <ActivityIndicator size="large" color="#FF6B6B" />
         <Text className="text-text-secondary mt-4">Loading product...</Text>
       </View>
     </SafeScreen>
