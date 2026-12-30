@@ -1,10 +1,10 @@
-const express = require("express");
-const { register, login } = require("../controllers/authController");
-const { loginLimiter } = require("../middleware/rateLimiter");
+import express from 'express';
+import { register, login } from '../controllers/authController.js';
+import { loginLimiter } from '../middleware/rateLimiter.js';
 
 const router = express.Router();
 
-router.post("/register", register);
-router.post("/login", loginLimiter, login);
+router.post('/register', register);
+router.post('/login', loginLimiter, login);
 
-module.exports = router;
+export default router;

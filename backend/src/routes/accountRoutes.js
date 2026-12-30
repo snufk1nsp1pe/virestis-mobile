@@ -1,10 +1,13 @@
-const express = require("express");
-const { changePassword, deleteAccount } = require("../controllers/accountController");
-const requireAuth = require("../middleware/auth");
+import express from 'express';
+import {
+  changePassword,
+  deleteAccount,
+} from '../controllers/accountController.js';
+import requireAuth from '../middleware/auth.js';
 
 const router = express.Router();
 
-router.put("/password", requireAuth, changePassword);
-router.delete("/", requireAuth, deleteAccount);
+router.put('/password', requireAuth, changePassword);
+router.delete('/', requireAuth, deleteAccount);
 
-module.exports = router;
+export default router;

@@ -1,10 +1,10 @@
-const express = require("express");
-const { createOrder, getMyOrders } = require("../controllers/orderController");
-const requireAuth = require("../middleware/auth");
+import express from 'express';
+import { createOrder, getMyOrders } from '../controllers/orderController.js';
+import requireAuth from '../middleware/auth.js';
 
 const router = express.Router();
 
-router.post("/", requireAuth, createOrder);
-router.get("/mine", requireAuth, getMyOrders);
+router.post('/', requireAuth, createOrder);
+router.get('/mine', requireAuth, getMyOrders);
 
-module.exports = router;
+export default router;
