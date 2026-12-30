@@ -63,7 +63,7 @@ const ProductsGrid = ({ products, isLoading, isError }: ProductsGridProps) => {
         </Text>
 
         <View className="flex-row items-center justify-between">
-          <Text className="text-primary font-bold text-lg">${product.price.toFixed(2)}</Text>
+          <Text className="text-primary font-bold text-lg">{product.price.toFixed(2)} DZD</Text>
 
           <TouchableOpacity
             className="bg-accent-yellow rounded-full w-9 h-9 items-center justify-center border-[2px] border-text-primary"

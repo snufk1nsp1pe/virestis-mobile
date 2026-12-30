@@ -85,10 +85,10 @@ const CartScreen = () => {
                     </Text>
                     <View className="flex-row items-center mt-2">
                       <Text className="text-primary font-bold text-2xl">
-                        ${(item.product.price * item.quantity).toFixed(2)}
+                        {(item.product.price * item.quantity).toFixed(2)} DZD
                       </Text>
                       <Text className="text-text-secondary text-sm ml-2">
-                        ${item.product.price.toFixed(2)} each
+                        {item.product.price.toFixed(2)} DZD each
                       </Text>
                     </View>
                   </View>
@@ -139,7 +139,7 @@ const CartScreen = () => {
               {cartItemCount} {cartItemCount === 1 ? "item" : "items"}
             </Text>
           </View>
-          <Text className="text-text-primary font-bold text-xl">${cartTotal.toFixed(2)}</Text>
+          <Text className="text-text-primary font-bold text-xl">{cartTotal.toFixed(2)} DZD</Text>
         </View>
 
         <TouchableOpacity

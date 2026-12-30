@@ -94,7 +94,7 @@ function WishlistScreen() {
                         {item.name}
                       </Text>
                       <Text className="text-primary font-bold text-lg mt-1">
-                        ${item.price.toFixed(2)}
+                        {item.price.toFixed(2)} DZD
                       </Text>
                     </View>
                     {item.stock <= 0 && (

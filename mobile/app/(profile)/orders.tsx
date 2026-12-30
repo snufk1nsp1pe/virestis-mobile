@@ -89,7 +89,7 @@ function OrdersScreen() {
 
                   <View className="border-t border-background-lighter pt-3 mt-3 flex-row justify-between items-center">
                     <Text className="text-text-secondary text-xs">{totalItems} items</Text>
-                    <Text className="text-primary font-bold text-xl">${order.total.toFixed(2)}</Text>
+                    <Text className="text-primary font-bold text-xl">{order.total.toFixed(2)} DZD</Text>
                   </View>
                 </View>
               );
