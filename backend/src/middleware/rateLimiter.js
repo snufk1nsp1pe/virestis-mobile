@@ -1,4 +1,4 @@
-const rateLimit = require("express-rate-limit");
+import rateLimit from 'express-rate-limit';
 
 // General API rate limit: 100 requests per 15 minutes per client IP.
 const generalLimiter = rateLimit({
@@ -6,7 +6,7 @@ const generalLimiter = rateLimit({
   max: 100,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: "Too many requests, please try again later." },
+  message: { message: 'Too many requests, please try again later.' },
 });
 
 // Stricter limit on the login endpoint to slow down brute-force attempts:
@@ -16,7 +16,7 @@ const loginLimiter = rateLimit({
   max: 5,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: "Too many login attempts, please try again later." },
+  message: { message: 'Too many login attempts, please try again later.' },
 });
 
-module.exports = { generalLimiter, loginLimiter };
+export { generalLimiter, loginLimiter };
