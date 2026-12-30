@@ -4,7 +4,7 @@ import useProducts from "@/hooks/useProducts";
 
 import { Ionicons } from "@expo/vector-icons";
 import { useMemo, useState } from "react";
-import { View, Text, ScrollView, TouchableOpacity, TextInput, RefreshControl } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, TextInput, RefreshControl, Keyboard } from "react-native";
 
 const ShopScreen = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -44,6 +44,8 @@ const ShopScreen = () => {
         className="flex-1"
         contentContainerStyle={{ paddingBottom: 100 }}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         refreshControl={
           <RefreshControl refreshing={isRefetching} onRefresh={() => { refetch(); }} tintColor="#FF6B6B" />
         }
@@ -69,6 +71,9 @@ const ShopScreen = () => {
               className="flex-1 ml-3 text-base text-text-primary"
               value={searchQuery}
               onChangeText={setSearchQuery}
+              returnKeyType="search"
+              blurOnSubmit
+              onSubmitEditing={() => Keyboard.dismiss()}
             />
           </View>
         </View>

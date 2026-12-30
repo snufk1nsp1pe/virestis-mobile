@@ -15,12 +15,13 @@ const TabsLayout = () => {
       screenOptions={{
         tabBarActiveTintColor: "#26324A",
         tabBarInactiveTintColor: "#99A1AF",
+        tabBarHideOnKeyboard: true,
         tabBarStyle: {
           position: "absolute",
           backgroundColor: "#FFFFFF",
           borderWidth: 3,
           borderColor: "#26324A",
-          height: 68 + insets.bottom,
+          height: 68,
           paddingTop: 8,
           marginHorizontal: 18,
           marginBottom: insets.bottom + 10,
