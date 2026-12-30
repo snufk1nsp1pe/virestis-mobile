@@ -25,9 +25,6 @@ Base URL: `http://<host>:5000/api` (token format: `Authorization: Bearer <JWT_TO
 | PUT | /account/password | JWT | Change password |
 | DELETE | /account | JWT | Delete account |
 
-The last two endpoints are the only additions made to the Lab 3 backend (new files
-`accountController.js` and `accountRoutes.js`, plus one line in `app.js`).
-Product create / update / delete (`POST`, `PUT`, `DELETE /products`) already exist in the backend and need a JWT.
 
 ## Main features
 - Register and log in with JWT (token kept in secure storage, sent on protected requests, automatic sign-out when it expires)
