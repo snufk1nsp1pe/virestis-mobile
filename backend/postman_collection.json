@@ -23,7 +23,11 @@
               "mode": "raw",
               "raw": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\",\n  \"password\": \"password123\"\n}"
             },
-            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
           }
         },
         {
@@ -35,7 +39,11 @@
               "mode": "raw",
               "raw": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\",\n  \"password\": \"password123\"\n}"
             },
-            "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
           }
         },
         {
@@ -59,7 +67,11 @@
               "mode": "raw",
               "raw": "{\n  \"email\": \"ada@example.com\",\n  \"password\": \"password123\"\n}"
             },
-            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
           }
         },
         {
@@ -71,7 +83,11 @@
               "mode": "raw",
               "raw": "{\n  \"email\": \"ada@example.com\",\n  \"password\": \"wrong-password\"\n}"
             },
-            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
           }
         }
       ]
@@ -83,21 +99,33 @@
           "name": "Get all products",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api", "products"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            }
           }
         },
         {
           "name": "Get product by ID",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{baseUrl}}/api/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api", "products", "{{productId}}"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{productId}}"]
+            }
           }
         },
         {
           "name": "Get product (invalid ID -> 400)",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{baseUrl}}/api/products/not-a-valid-id", "host": ["{{baseUrl}}"], "path": ["api", "products", "not-a-valid-id"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/products/not-a-valid-id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "not-a-valid-id"]
+            }
           }
         },
         {
@@ -117,12 +145,19 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}" }] },
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Poppy\",\n  \"description\": \"A single, unmistakably red flower.\",\n  \"price\": 6.99,\n  \"category\": \"Flowers\",\n  \"imageUrl\": \"https://blockrender.dev/render/item/poppy.png?size=512\",\n  \"stock\": 50\n}"
             },
-            "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api", "products"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            }
           }
         },
         {
@@ -134,7 +169,11 @@
               "mode": "raw",
               "raw": "{\n  \"name\": \"Poppy\",\n  \"description\": \"A single, unmistakably red flower.\",\n  \"price\": 6.99,\n  \"category\": \"Flowers\",\n  \"imageUrl\": \"https://blockrender.dev/render/item/poppy.png?size=512\",\n  \"stock\": 50\n}"
             },
-            "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api", "products"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            }
           }
         },
         {
@@ -143,13 +182,20 @@
             "method": "POST",
             "header": [
               { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer this-is-not-a-valid-token" }
+              {
+                "key": "Authorization",
+                "value": "Bearer this-is-not-a-valid-token"
+              }
             ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Poppy\"\n}"
             },
-            "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api", "products"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            }
           }
         },
         {
@@ -157,20 +203,34 @@
           "request": {
             "method": "PUT",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}" }] },
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"price\": 7.99,\n  \"stock\": 45\n}"
             },
-            "url": { "raw": "{{baseUrl}}/api/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api", "products", "{{productId}}"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{productId}}"]
+            }
           }
         },
         {
           "name": "Delete product (JWT required)",
           "request": {
             "method": "DELETE",
-            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}" }] },
-            "url": { "raw": "{{baseUrl}}/api/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api", "products", "{{productId}}"] }
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{productId}}"]
+            }
           }
         }
       ]
@@ -183,28 +243,49 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}" }] },
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"items\": []\n}"
             },
-            "url": { "raw": "{{baseUrl}}/api/orders", "host": ["{{baseUrl}}"], "path": ["api", "orders"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            }
           }
         },
         {
           "name": "Get my orders (JWT required)",
           "request": {
             "method": "GET",
-            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}" }] },
-            "url": { "raw": "{{baseUrl}}/api/orders/mine", "host": ["{{baseUrl}}"], "path": ["api", "orders", "mine"] }
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/mine",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "mine"]
+            }
           }
         },
         {
           "name": "Delete order (JWT required)",
           "request": {
             "method": "DELETE",
-            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}" }] },
-            "url": { "raw": "{{baseUrl}}/api/orders/{{orderId}}", "host": ["{{baseUrl}}"], "path": ["api", "orders", "{{orderId}}"] }
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token}}" }]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "{{orderId}}"]
+            }
           }
         }
       ]
@@ -216,8 +297,15 @@
           "name": "Protected endpoint via OAuth2 access token",
           "request": {
             "method": "GET",
-            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{oauthAccessToken}}" }] },
-            "url": { "raw": "{{baseUrl}}/api/secure/oauth", "host": ["{{baseUrl}}"], "path": ["api", "secure", "oauth"] },
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{oauthAccessToken}}" }]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/secure/oauth",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "secure", "oauth"]
+            },
             "description": "Use Postman's OAuth 2.0 authorization tab (Authorization Code + PKCE) to fetch a token from your provider, then paste it into the 'oauthAccessToken' collection variable, or set the request's Authorization type to OAuth 2.0 directly. See README 'OAuth2 testing' section."
           }
         }
@@ -230,7 +318,11 @@
           "name": "GET /api/health",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{baseUrl}}/api/health", "host": ["{{baseUrl}}"], "path": ["api", "health"] }
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
+            }
           }
         }
       ]

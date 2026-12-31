@@ -1,5 +1,4 @@
-
-import Order from "../models/Order.js";
+import Order from '../models/Order.js';
 
 // POST /api/orders (JWT required)
 async function createOrder(req, res, next) {
@@ -7,7 +6,7 @@ async function createOrder(req, res, next) {
     const { items } = req.body;
 
     if (!Array.isArray(items) || items.length === 0) {
-      return res.status(400).json({ message: "Order items are required" });
+      return res.status(400).json({ message: 'Order items are required' });
     }
 
     const normalizedItems = items.map((item) => ({
@@ -19,9 +18,14 @@ async function createOrder(req, res, next) {
     }));
 
     for (const item of normalizedItems) {
-      if (!item.productId || !item.name || item.price === undefined || !item.quantity) {
+      if (
+        !item.productId ||
+        !item.name ||
+        item.price === undefined ||
+        !item.quantity
+      ) {
         return res.status(400).json({
-          message: "Each item needs productId, name, price and quantity",
+          message: 'Each item needs productId, name, price and quantity',
         });
       }
     }
@@ -52,10 +56,10 @@ async function deleteMyOrder(req, res, next) {
     });
 
     if (!order) {
-      return res.status(404).json({ message: "Order not found" });
+      return res.status(404).json({ message: 'Order not found' });
     }
 
-    res.status(200).json({ message: "Order deleted" });
+    res.status(200).json({ message: 'Order deleted' });
   } catch (error) {
     next(error);
   }
@@ -64,7 +68,9 @@ async function deleteMyOrder(req, res, next) {
 // GET /api/orders/mine (JWT required)
 async function getMyOrders(req, res, next) {
   try {
-    const orders = await Order.find({ user: req.user.id }).sort({ createdAt: -1 });
+    const orders = await Order.find({ user: req.user.id }).sort({
+      createdAt: -1,
+    });
     res.status(200).json(orders);
   } catch (error) {
     next(error);

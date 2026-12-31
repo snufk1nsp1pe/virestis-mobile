@@ -2,7 +2,7 @@
 
 > TD-TP 3: Build an E-Commerce Backend — REST API with Node.js, Express.js, MongoDB, JWT, OAuth2, and rate limiting
 
-- **Student name:** _ _ _ _ _ _ _ _ _ _ (fill in your name)
+- **Student name:** \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ (fill in your name)
 - **Application name:** Virestis
 - **Module:** WAMD
 
@@ -28,19 +28,19 @@ React + Redux Frontend  --HTTP/JSON-->  Node.js + Express REST API  -->  MongoDB
 
 ## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Node.js | Backend runtime |
-| Express.js | Web framework / REST API routing |
-| MongoDB | Database |
-| Mongoose | MongoDB object modeling for Node.js |
-| bcryptjs | Password hashing |
-| jsonwebtoken | Signing and verifying our own JWTs |
-| jwks-rsa | Fetching an OAuth2/OIDC provider's public signing keys |
-| express-rate-limit | Rate limiting |
-| cors | Allowing the React dev server to call the API |
-| dotenv | Loading configuration from `.env` |
-| mongodb-memory-server (dev only) | Automated smoke tests, no real DB needed |
+| Technology                       | Purpose                                                |
+| -------------------------------- | ------------------------------------------------------ |
+| Node.js                          | Backend runtime                                        |
+| Express.js                       | Web framework / REST API routing                       |
+| MongoDB                          | Database                                               |
+| Mongoose                         | MongoDB object modeling for Node.js                    |
+| bcryptjs                         | Password hashing                                       |
+| jsonwebtoken                     | Signing and verifying our own JWTs                     |
+| jwks-rsa                         | Fetching an OAuth2/OIDC provider's public signing keys |
+| express-rate-limit               | Rate limiting                                          |
+| cors                             | Allowing the React dev server to call the API          |
+| dotenv                           | Loading configuration from `.env`                      |
+| mongodb-memory-server (dev only) | Automated smoke tests, no real DB needed               |
 
 ## Project Structure
 
@@ -78,27 +78,29 @@ backend/
 ## Database Models
 
 ### Product
+
 Represents an item available in the store.
 
-| Field | Type | Notes |
-|---|---|---|
-| name | String | required |
-| description | String | required |
-| price | Number | required, >= 0 |
-| category | String | required |
-| imageUrl | String | required |
-| stock | Number | required, >= 0, default 0 |
-| createdAt / updatedAt | Date | automatic (`timestamps: true`) |
+| Field                 | Type   | Notes                          |
+| --------------------- | ------ | ------------------------------ |
+| name                  | String | required                       |
+| description           | String | required                       |
+| price                 | Number | required, >= 0                 |
+| category              | String | required                       |
+| imageUrl              | String | required                       |
+| stock                 | Number | required, >= 0, default 0      |
+| createdAt / updatedAt | Date   | automatic (`timestamps: true`) |
 
 ### User
+
 Represents a registered customer.
 
-| Field | Type | Notes |
-|---|---|---|
-| name | String | required |
-| email | String | required, unique, lowercased |
-| passwordHash | String | required, bcrypt hash only - **never** the plain password |
-| createdAt / updatedAt | Date | automatic |
+| Field                 | Type   | Notes                                                     |
+| --------------------- | ------ | --------------------------------------------------------- |
+| name                  | String | required                                                  |
+| email                 | String | required, unique, lowercased                              |
+| passwordHash          | String | required, bcrypt hash only - **never** the plain password |
+| createdAt / updatedAt | Date   | automatic                                                 |
 
 ## JWT Authentication Mechanism
 
@@ -130,40 +132,40 @@ creation, update and deletion require a valid JWT.
 
 ### Authentication
 
-| Method | Endpoint | Purpose | Access |
-|---|---|---|---|
-| POST | `/api/auth/register` | Register a new user | Public |
-| POST | `/api/auth/login` | Authenticate and return a JWT | Public (rate-limited) |
+| Method | Endpoint             | Purpose                       | Access                |
+| ------ | -------------------- | ----------------------------- | --------------------- |
+| POST   | `/api/auth/register` | Register a new user           | Public                |
+| POST   | `/api/auth/login`    | Authenticate and return a JWT | Public (rate-limited) |
 
 ### Products
 
-| Method | Endpoint | Purpose | Access |
-|---|---|---|---|
-| GET | `/api/products` | Retrieve all products | Public |
-| GET | `/api/products/:id` | Retrieve one product | Public |
-| POST | `/api/products` | Create a product | JWT required |
-| PUT | `/api/products/:id` | Update a product | JWT required |
-| DELETE | `/api/products/:id` | Delete a product | JWT required |
+| Method | Endpoint            | Purpose               | Access       |
+| ------ | ------------------- | --------------------- | ------------ |
+| GET    | `/api/products`     | Retrieve all products | Public       |
+| GET    | `/api/products/:id` | Retrieve one product  | Public       |
+| POST   | `/api/products`     | Create a product      | JWT required |
+| PUT    | `/api/products/:id` | Update a product      | JWT required |
+| DELETE | `/api/products/:id` | Delete a product      | JWT required |
 
 ### Orders
 
-| Method | Endpoint | Purpose | Access |
-|---|---|---|---|
-| POST | `/api/orders` | Create an order | JWT required |
-| GET | `/api/orders/mine` | Retrieve the authenticated user's orders | JWT required |
+| Method | Endpoint               | Purpose                                       | Access       |
+| ------ | ---------------------- | --------------------------------------------- | ------------ |
+| POST   | `/api/orders`          | Create an order                               | JWT required |
+| GET    | `/api/orders/mine`     | Retrieve the authenticated user's orders      | JWT required |
 | DELETE | `/api/orders/:orderId` | Delete one of the authenticated user's orders | JWT required |
 
 ### OAuth2 demo
 
-| Method | Endpoint | Purpose | Access |
-|---|---|---|---|
-| GET | `/api/secure/oauth` | Protected demo endpoint for testing the OAuth2 flow | OAuth2 access token required |
+| Method | Endpoint            | Purpose                                             | Access                       |
+| ------ | ------------------- | --------------------------------------------------- | ---------------------------- |
+| GET    | `/api/secure/oauth` | Protected demo endpoint for testing the OAuth2 flow | OAuth2 access token required |
 
 ### Misc
 
-| Method | Endpoint | Purpose | Access |
-|---|---|---|---|
-| GET | `/api/health` | Health check | Public |
+| Method | Endpoint      | Purpose      | Access |
+| ------ | ------------- | ------------ | ------ |
+| GET    | `/api/health` | Health check | Public |
 
 ### Status codes used
 
@@ -207,21 +209,22 @@ Copy `.env.example` to `.env` and fill in your own values:
 cp .env.example .env
 ```
 
-| Variable | Description |
-|---|---|
-| `PORT` | Port the API listens on (default `5000`) |
-| `MONGODB_URI` | MongoDB connection string (local or Atlas - see below) |
-| `JWT_SECRET` | Long random string used to sign/verify JWTs |
-| `JWT_EXPIRES_IN` | Token lifetime, e.g. `1h` |
-| `CORS_ORIGIN` | Allowed frontend origin, e.g. `http://localhost:5173` |
+| Variable                | Description                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------- |
+| `PORT`                  | Port the API listens on (default `5000`)                                              |
+| `MONGODB_URI`           | MongoDB connection string (local or Atlas - see below)                                |
+| `JWT_SECRET`            | Long random string used to sign/verify JWTs                                           |
+| `JWT_EXPIRES_IN`        | Token lifetime, e.g. `1h`                                                             |
+| `CORS_ORIGIN`           | Allowed frontend origin, e.g. `http://localhost:5173`                                 |
 | `OAUTH_ISSUER_BASE_URL` | Your OAuth2/OIDC provider's issuer URL (only needed for the `/api/secure/oauth` demo) |
-| `OAUTH_AUDIENCE` | The API identifier/audience registered with your provider |
+| `OAUTH_AUDIENCE`        | The API identifier/audience registered with your provider                             |
 
 ### 3. Configuring MongoDB
 
 **Option A — Local MongoDB Community Server**
 
 Install and run `mongod` locally, then use:
+
 ```
 MONGODB_URI=mongodb://127.0.0.1:27017/virestis
 ```
@@ -334,7 +337,7 @@ All `/api/products` responses are plain JSON arrays/objects, so the React app
 can fetch them directly, for example:
 
 ```js
-fetch("http://localhost:5000/api/products")
+fetch('http://localhost:5000/api/products')
   .then((res) => res.json())
   .then((products) => console.log(products));
 ```
