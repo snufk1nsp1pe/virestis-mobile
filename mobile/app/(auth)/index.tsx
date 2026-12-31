@@ -102,7 +102,9 @@ const AuthScreen = () => {
         <View className="relative mb-5">
           <TextInput
             className="bg-white text-text-primary rounded-[20px] px-4 pr-14 py-4 border-[3px] border-text-primary"
-            placeholder={isRegister ? 'Password (min 6 characters)' : 'Password'}
+            placeholder={
+              isRegister ? 'Password (min 6 characters)' : 'Password'
+            }
             placeholderTextColor="#666"
             secureTextEntry={!showPassword}
             value={password}
@@ -113,7 +115,9 @@ const AuthScreen = () => {
             activeOpacity={0.7}
             onPress={() => setShowPassword((visible) => !visible)}
             accessibilityRole="button"
-            accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+            accessibilityLabel={
+              showPassword ? 'Hide password' : 'Show password'
+            }
           >
             <Ionicons
               name={showPassword ? 'eye-off-outline' : 'eye-outline'}
