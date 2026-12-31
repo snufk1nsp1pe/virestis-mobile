@@ -19,6 +19,7 @@ const AuthScreen = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -98,14 +99,29 @@ const AuthScreen = () => {
           value={email}
           onChangeText={setEmail}
         />
-        <TextInput
-          className="bg-white text-text-primary rounded-[20px] px-4 py-4 mb-5 border-[3px] border-text-primary"
-          placeholder={isRegister ? 'Password (min 6 characters)' : 'Password'}
-          placeholderTextColor="#666"
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-        />
+        <View className="relative mb-5">
+          <TextInput
+            className="bg-white text-text-primary rounded-[20px] px-4 pr-14 py-4 border-[3px] border-text-primary"
+            placeholder={isRegister ? 'Password (min 6 characters)' : 'Password'}
+            placeholderTextColor="#666"
+            secureTextEntry={!showPassword}
+            value={password}
+            onChangeText={setPassword}
+          />
+          <TouchableOpacity
+            className="absolute right-4 top-0 h-[58px] items-center justify-center"
+            activeOpacity={0.7}
+            onPress={() => setShowPassword((visible) => !visible)}
+            accessibilityRole="button"
+            accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+          >
+            <Ionicons
+              name={showPassword ? 'eye-off-outline' : 'eye-outline'}
+              size={24}
+              color="#26324A"
+            />
+          </TouchableOpacity>
+        </View>
 
         <TouchableOpacity
           className="bg-primary rounded-[20px] py-4 items-center border-[3px] border-text-primary"
