@@ -43,6 +43,24 @@ async function createOrder(req, res, next) {
   }
 }
 
+// DELETE /api/orders/:orderId (JWT required)
+async function deleteMyOrder(req, res, next) {
+  try {
+    const order = await Order.findOneAndDelete({
+      _id: req.params.orderId,
+      user: req.user.id,
+    });
+
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    res.status(200).json({ message: "Order deleted" });
+  } catch (error) {
+    next(error);
+  }
+}
+
 // GET /api/orders/mine (JWT required)
 async function getMyOrders(req, res, next) {
   try {
@@ -53,4 +71,4 @@ async function getMyOrders(req, res, next) {
   }
 }
 
-export { createOrder, getMyOrders };
+export { createOrder, deleteMyOrder, getMyOrders };

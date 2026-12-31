@@ -145,6 +145,14 @@ creation, update and deletion require a valid JWT.
 | PUT | `/api/products/:id` | Update a product | JWT required |
 | DELETE | `/api/products/:id` | Delete a product | JWT required |
 
+### Orders
+
+| Method | Endpoint | Purpose | Access |
+|---|---|---|---|
+| POST | `/api/orders` | Create an order | JWT required |
+| GET | `/api/orders/mine` | Retrieve the authenticated user's orders | JWT required |
+| DELETE | `/api/orders/:orderId` | Delete one of the authenticated user's orders | JWT required |
+
 ### OAuth2 demo
 
 | Method | Endpoint | Purpose | Access |

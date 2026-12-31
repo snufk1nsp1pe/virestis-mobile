@@ -1,14 +1,40 @@
 import SafeScreen from "@/components/SafeScreen";
 import { useOrders } from "@/hooks/useOrders";
-import { getErrorMessage } from "@/lib/api";
+import { getErrorMessage, useApi } from "@/lib/api";
 import { formatDate } from "@/lib/utils";
 import { Ionicons } from "@expo/vector-icons";
+import { useQueryClient } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { ActivityIndicator, RefreshControl, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { useState } from "react";
+import { ActivityIndicator, Alert, RefreshControl, ScrollView, Text, TouchableOpacity, View } from "react-native";
 
 function OrdersScreen() {
   const { data: orders, isLoading, isError, error, refetch, isRefetching } = useOrders();
+  const api = useApi();
+  const queryClient = useQueryClient();
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const handleDeleteOrder = (orderId: string) => {
+    Alert.alert("Delete order", "Remove this order from your history?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Delete",
+        style: "destructive",
+        onPress: async () => {
+          setDeletingId(orderId);
+          try {
+            await api.delete(`/orders/${orderId}`);
+            await queryClient.invalidateQueries({ queryKey: ["orders"] });
+          } catch (deleteError) {
+            Alert.alert("Delete failed", getErrorMessage(deleteError));
+          } finally {
+            setDeletingId(null);
+          }
+        },
+      },
+    ]);
+  };
 
   return (
     <SafeScreen>
@@ -79,6 +105,20 @@ function OrdersScreen() {
                       </Text>
                       <Text className="text-text-secondary text-sm">{formatDate(order.createdAt)}</Text>
                     </View>
+                    <TouchableOpacity
+                      className="size-10 items-center justify-center"
+                      activeOpacity={0.7}
+                      onPress={() => handleDeleteOrder(order._id)}
+                      disabled={deletingId === order._id}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Delete order ${order._id.slice(-8).toUpperCase()}`}
+                    >
+                      {deletingId === order._id ? (
+                        <ActivityIndicator size="small" color="#EF4444" />
+                      ) : (
+                        <Ionicons name="trash-outline" size={22} color="#EF4444" />
+                      )}
+                    </TouchableOpacity>
                   </View>
 
                   {order.items.map((item, index) => (
