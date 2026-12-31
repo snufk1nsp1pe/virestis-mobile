@@ -24,6 +24,7 @@ function PrivacyAndSecurityScreen() {
 
   const [open, setOpen] = useState<Section>(null);
   const [loading, setLoading] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   // change password form
   const [currentPassword, setCurrentPassword] = useState("");
@@ -79,13 +80,15 @@ function PrivacyAndSecurityScreen() {
           text: "Delete",
           style: "destructive",
           onPress: async () => {
-            setLoading(true);
+            setDeleting(true);
             try {
               await api.delete("/account", { data: { password: deletePassword } });
-              await logout(); // the app returns to the login screen
+              setDeletePassword("");
+              await logout();
             } catch (error) {
               Alert.alert("Error", getErrorMessage(error));
-              setLoading(false);
+            } finally {
+              setDeleting(false);
             }
           },
         },
@@ -211,9 +214,9 @@ function PrivacyAndSecurityScreen() {
                   className="bg-red-500 rounded-[18px] py-4 items-center border-[3px] border-text-primary"
                   activeOpacity={0.9}
                   onPress={handleDeleteAccount}
-                  disabled={loading}
+                  disabled={deleting}
                 >
-                  {loading ? (
+                  {deleting ? (
                     <ActivityIndicator color="#FFFFFF" />
                   ) : (
                     <Text className="text-white font-bold text-base">Delete my account</Text>
